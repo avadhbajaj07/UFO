@@ -58,7 +58,7 @@ const PRODUCT_RECS: Record<string, ProductRec[]> = {
       name: 'BLAST PRE-WORKOUT',
       slug: 'blast-pre-workout-energy',
       price: 'CHF 29.93',
-      image: 'https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/blast-pre-workout.png',
+      image: 'https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/blast-pre-workout-energy.png',
       tag: 'Laser Focus & Pump',
     },
   ],
@@ -67,7 +67,7 @@ const PRODUCT_RECS: Record<string, ProductRec[]> = {
       name: 'BLAST PRE-WORKOUT',
       slug: 'blast-pre-workout-energy',
       price: 'CHF 29.93',
-      image: 'https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/blast-pre-workout.png',
+      image: 'https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/blast-pre-workout-energy.png',
       tag: 'Metabolic Energy & Focus',
     },
     {
@@ -332,7 +332,7 @@ export function renderCalculatorResultsEmail(payload: CalculatorEmailPayload): {
           <!-- Brand Header -->
           <tr>
             <td style="padding: 24px 28px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: center;">
-              <img src="https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/ufo-logo-new.png" alt="UFO LABZ" width="130" style="width: 130px; height: auto; object-fit: contain; margin-bottom: 6px;" />
+              <img src="https://res.cloudinary.com/dm4jfxbcs/image/upload/v1794414758/ufoloabz-logo_etekla.png" alt="UFO LABZ" width="130" style="width: 130px; height: auto; object-fit: contain; margin-bottom: 6px;" />
               <div style="color: #94A3B8; font-size: 10px; font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase;">Alien Performance Technology · Geneva, Switzerland</div>
             </td>
           </tr>

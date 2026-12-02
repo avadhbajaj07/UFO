@@ -9,6 +9,7 @@ import { SHIPPING_CONFIG, getCanonicalUnitPrice } from '@/lib/config/pricing'
 import { PREORDER_CONFIG } from '@/lib/config/preorder'
 import { getLocalizedField } from '@/types'
 import { getProductDisplayName } from '@/lib/products'
+import { getCanonicalProductImage } from '@/lib/products/images'
 import { stripFlavorSuffix } from '@/lib/products/format'
 import { cn } from '@/lib/utils'
 
@@ -135,7 +136,7 @@ export default function CartDrawer() {
               const product = (item.variant?.product || (item as any).product || {}) as any
               const rawName = getLocalizedField(product.name, locale)
               const name = getProductDisplayName(product.slug, stripFlavorSuffix(rawName))
-              const image = product.images?.[0]?.url || '/images/ufo-logo-new.png'
+              const image = getCanonicalProductImage(product.slug) || product.images?.[0]?.url || '/images/ufo-logo-new.png'
               const unitPrice = getCanonicalUnitPrice(product.slug || '', currency, variant.price || product.base_price || 0)
 
               return (

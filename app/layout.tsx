@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   description: 'Premium science-backed supplements engineered for peak performance. Free delivery in Switzerland on orders over CHF 75.',
   metadataBase: new URL('https://ufolabz.com'),
   applicationName: 'UFO LABZ',
+  icons: {
+    icon: '/images/ufolabz-logo.png',
+    apple: '/admin-icon/180',
+  },
   alternates: { canonical: 'https://ufolabz.com' },
   robots: {
     index: true,

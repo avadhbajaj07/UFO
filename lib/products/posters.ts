@@ -1,5 +1,6 @@
 // lib/products/posters.ts
 // Metadata and helper utilities for official UFO LABZ product infographic posters (6 posters per product)
+import { getCanonicalProductImage } from './images';
 
 export interface ProductPosterMeta {
   index: number; // 1 to 6
@@ -360,12 +361,12 @@ export function ensureProductImages(product: any): any[] {
     (img) => !(img.url && img.url.includes('/posters/'))
   );
 
-  // If no primary image at all, use default tub render
+  // If no primary image at all, use canonical tub render
   if (nonPosterImages.length === 0) {
     nonPosterImages.push({
       id: `primary-${product.slug}`,
       product_id: product.id,
-      url: `/images/products/${product.slug}.png`,
+      url: getCanonicalProductImage(product.slug) || `/images/products/${product.slug}.png`,
       is_primary: true,
       sort_order: 0,
       alt: { en: product.name?.en || product.name || 'UFO LABZ' },
