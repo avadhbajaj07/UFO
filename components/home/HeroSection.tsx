@@ -88,15 +88,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ─── Bottom Scroll Indicator ─── */}
-      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 opacity-60">
-        <span className="font-mono text-[9px] tracking-[0.3em] text-gray-400 uppercase">
-          SCROLL
-        </span>
-        <div className="h-6 w-3.5 rounded-full border border-gray-400 p-0.5">
-          <div className="h-1.5 w-1.5 rounded-full bg-alien-green animate-bounce mx-auto" />
-        </div>
-      </div>
     </section>
   )
 }
