@@ -4,6 +4,7 @@ export const GOALS: Goal[] = ["maintain", "gain", "loss"];
 
 // ─── BMI ─────────────────────────────────────────────────────────────────────
 export function bmi(kg: number, cm: number) {
+  if (!Number.isFinite(kg) || !Number.isFinite(cm) || kg <= 0 || cm <= 0) return 0;
   const m = cm / 100;
   return Math.round((kg / (m * m)) * 10) / 10;
 }
@@ -16,13 +17,24 @@ export function bmiCategory(b: number): "underweight" | "normal" | "overweight" 
 
 // ─── Body Fat % (US Navy Method) ────────────────────────────────────────────
 export function bodyFat(sex: Sex, waistCm: number, neckCm: number, cm: number, hipCm?: number) {
+  if (!Number.isFinite(waistCm) || !Number.isFinite(neckCm) || !Number.isFinite(cm) || cm <= 0) {
+    return sex === "male" ? 2 : 10;
+  }
   if (sex === "male") {
-    const val = 495 / (1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(cm)) - 450;
-    return Math.max(2, Math.round(val * 10) / 10);
+    const diff = waistCm - neckCm;
+    if (diff <= 0) return 2;
+    const denom = 1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(cm);
+    if (!Number.isFinite(denom) || denom <= 0) return 2;
+    const val = 495 / denom - 450;
+    return Number.isFinite(val) ? Math.min(65, Math.max(2, Math.round(val * 10) / 10)) : 2;
   } else {
     const hip = hipCm ?? waistCm * 1.05;
-    const val = 495 / (1.29579 - 0.35004 * Math.log10(waistCm + hip - neckCm) + 0.22100 * Math.log10(cm)) - 450;
-    return Math.max(10, Math.round(val * 10) / 10);
+    const diff = waistCm + hip - neckCm;
+    if (diff <= 0) return 10;
+    const denom = 1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(cm);
+    if (!Number.isFinite(denom) || denom <= 0) return 10;
+    const val = 495 / denom - 450;
+    return Number.isFinite(val) ? Math.min(65, Math.max(10, Math.round(val * 10) / 10)) : 10;
   }
 }
 export function bodyFatCategory(bf: number, sex: Sex): string {
@@ -43,16 +55,22 @@ export function bodyFatCategory(bf: number, sex: Sex): string {
 
 // ─── Lean Body Mass ───────────────────────────────────────────────────────────
 export function leanBodyMass(kg: number, bfPct: number) {
-  const lbm = kg * (1 - bfPct / 100);
+  if (!Number.isFinite(kg) || !Number.isFinite(bfPct) || kg <= 0) return 0;
+  const clampedBf = Math.min(99, Math.max(0, bfPct));
+  const lbm = kg * (1 - clampedBf / 100);
   return Math.round(lbm * 10) / 10;
 }
 
 // ─── 1 Rep Max ────────────────────────────────────────────────────────────────
 export function oneRepMax(weightKg: number, reps: number) {
-  // Brzycki formula — most common
-  const brzycki = weightKg / (1.0278 - 0.0278 * reps);
+  if (!Number.isFinite(weightKg) || !Number.isFinite(reps) || weightKg <= 0 || reps <= 0) {
+    return { brzycki: 0, epley: 0, avg: 0, pct90: 0, pct80: 0, pct70: 0, pct60: 0 };
+  }
+  const safeReps = Math.min(36, Math.max(1, reps));
+  // Brzycki formula — valid up to 36 reps
+  const brzycki = weightKg / (1.0278 - 0.0278 * safeReps);
   // Epley formula
-  const epley = weightKg * (1 + reps / 30);
+  const epley = reps === 1 ? weightKg : weightKg * (1 + reps / 30);
   const avg = (brzycki + epley) / 2;
   return {
     brzycki: Math.round(brzycki * 10) / 10,
@@ -67,9 +85,10 @@ export function oneRepMax(weightKg: number, reps: number) {
 
 // ─── Water Intake ─────────────────────────────────────────────────────────────
 export function waterIntake(kg: number, actLevel: number) {
-  // Base: 35ml/kg, +500ml per activity level above sedentary
+  if (!Number.isFinite(kg) || kg <= 0) return { ml: 0, litres: 0, glasses: 0 };
+  // Base: 35ml/kg, +400ml per activity level above sedentary
   const baseMl = kg * 35;
-  const actBonus = actLevel * 400;
+  const actBonus = Math.max(0, actLevel) * 400;
   const totalMl = Math.round((baseMl + actBonus) / 50) * 50;
   return {
     ml: totalMl,
@@ -80,10 +99,13 @@ export function waterIntake(kg: number, actLevel: number) {
 
 // ─── Calorie Deficit ──────────────────────────────────────────────────────────
 export function calorieDeficit(tdeeKcal: number, rateKgPerWeek: number) {
+  if (!Number.isFinite(tdeeKcal) || !Number.isFinite(rateKgPerWeek) || rateKgPerWeek <= 0) {
+    return { dailyDeficit: 0, targetCalories: Math.max(1200, Math.round(tdeeKcal || 0)), weeksTo5kg: 0 };
+  }
   // 1kg fat ≈ 7700 kcal
   const weeklyDeficit = rateKgPerWeek * 7700;
   const dailyDeficit = Math.round(weeklyDeficit / 7);
-  const targetCalories = Math.max(1200, tdeeKcal - dailyDeficit);
+  const targetCalories = Math.max(1200, Math.round(tdeeKcal - dailyDeficit));
   const weeksTo5kg = Math.round(5 / rateKgPerWeek);
   return { dailyDeficit, targetCalories, weeksTo5kg };
 }

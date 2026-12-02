@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient as createServerSupabase } from '@/lib/supabase/server'
+import { verifyAdminRequest } from '@/lib/auth/admin'
 import {
   validateSwissAddress,
   generateSwissPostLabel,
@@ -28,28 +28,8 @@ const postSchema = z.object({
 })
 
 async function checkAdminAuth(req: NextRequest): Promise<boolean> {
-  const secret = req.headers.get('x-admin-secret') || new URL(req.url).searchParams.get('secret')
-  if (secret === 'UFOLabzAdmin2026!') return true
-
-  try {
-    const supabase = createServerSupabase()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) return false
-
-    const adminClient = createAdminClient()
-    const { data: profile } = await adminClient
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .maybeSingle()
-
-    return profile?.role === 'admin' || profile?.role === 'super_admin'
-  } catch {
-    return false
-  }
+  const auth = await verifyAdminRequest(req)
+  return auth.authorized
 }
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {

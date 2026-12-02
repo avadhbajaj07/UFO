@@ -76,18 +76,23 @@ export function toStripeAmount(amount: number): number {
 
 function resolveCouponDiscountAmount(
   subtotal: number,
-  requestedDiscountAmount?: number,
   couponCode?: string | null
 ): number {
   const code = couponCode?.trim().toUpperCase()
+  if (!code) return 0
 
-  if (code === 'UFO99' || code === 'ALIEN99') return subtotal * 0.99
-  if (code === 'SWISS' || code === 'UFOLABZ') return subtotal * 0.9
-  if (code === 'ALIEN10') return subtotal * 0.1
+  // Test codes only allowed in non-production environments
+  if (process.env.NODE_ENV !== 'production' && (code === 'UFO99' || code === 'ALIEN99')) {
+    return Math.round(subtotal * 0.99 * 100) / 100
+  }
+  if (code === 'SWISS' || code === 'UFOLABZ' || code === 'ALIEN10') {
+    return Math.round(subtotal * 0.1 * 100) / 100
+  }
   if (code === 'WELCOME10') return Math.min(10, subtotal)
   if (code === 'WELCOME500') return Math.min(5, subtotal)
 
-  return Number(requestedDiscountAmount || 0)
+  // Never trust client-supplied discountAmount for unrecognized codes
+  return 0
 }
 
 export async function buildValidatedCheckoutTotals(
@@ -217,7 +222,6 @@ export async function buildValidatedCheckoutTotals(
     if (resolvedCouponDiscount === 0) {
       resolvedCouponDiscount = resolveCouponDiscountAmount(
         subtotalAfterLaunchAndStack,
-        input.discountAmount,
         input.couponCode
       )
     }

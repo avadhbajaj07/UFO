@@ -1,6 +1,6 @@
 const DEFAULT_LOCALE = 'fr'
-const LOCALES = ['fr', 'en', 'de', 'it']
-const SEGMENT = { fr: 'tools', en: 'tools', de: 'tools', it: 'tools' }
+const LOCALES = ['fr', 'en', 'de', 'it', 'es', 'pt']
+const SEGMENT = { fr: 'tools', en: 'tools', de: 'tools', it: 'tools', es: 'tools', pt: 'tools' }
 
 const toolsRewrites = [
   // French default (no prefix in URL) -> routes to [locale]=fr internal pages
@@ -29,6 +29,7 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self)' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
@@ -39,6 +40,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/shop', destination: '/products', permanent: true },
+      { source: '/products/category/marin-collagen', destination: '/products/category/marine-collagen', permanent: true },
     ]
   },
   async rewrites() {

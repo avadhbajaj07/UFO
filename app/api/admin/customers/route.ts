@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { verifyAdminRequest } from '@/lib/auth/admin'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
   try {
+    const auth = await verifyAdminRequest(req)
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized', customers: [] }, { status: 401 })
+    }
+
     const supabase = createAdminClient()
     const { data: custs, error } = await supabase
       .from('profiles')

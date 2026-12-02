@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { verifyAdminRequest } from '@/lib/auth/admin'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
   try {
+    const auth = await verifyAdminRequest(req)
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized', orders: [] }, { status: 401 })
+    }
+
     const supabase = createAdminClient()
     const { data: ords, error } = await supabase
       .from('orders')
@@ -28,6 +34,11 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const auth = await verifyAdminRequest(req)
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    }
+
     const body = await req.json()
     const { orderId, status, trackingNumber, shippingStatus, internalNote } = body
 

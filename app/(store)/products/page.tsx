@@ -56,7 +56,7 @@ async function getCategories() {
     .select('id, name, slug')
     .eq('is_active', true)
     .order('sort_order', { ascending: true })
-  return data ?? []
+  return (data ?? []).filter((cat: any) => cat.slug !== 'marin-collagen')
 }
 
 export default async function ProductsPage({

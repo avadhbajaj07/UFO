@@ -11,6 +11,7 @@ import { getProductFlavors } from '@/lib/config/flavors'
 import { getProductDisplayName } from '@/lib/products'
 import { getLocalizedField } from '@/types'
 import { stripFlavorSuffix, getProductFormat, getCleanTagline } from '@/lib/products/format'
+import { getLocalizedCategoryName, getLocalizedProductCopy } from '@/lib/products/translations'
 import { useCart } from '@/hooks/useCart'
 import { cn } from '@/lib/utils'
 
@@ -44,7 +45,8 @@ function ProductLoopCard({
   const color = activeFlavor?.color ?? product.product_color ?? '#00FF88'
   const rawName = getLocalizedField(product.name, locale)
   const name = getProductDisplayName(product.slug, stripFlavorSuffix(rawName))
-  const tagline = getCleanTagline(product)
+  const localizedCopy = getLocalizedProductCopy(product, locale)
+  const tagline = localizedCopy.tagline || getCleanTagline(product, locale)
   const formatPill = getProductFormat(product)
 
   // Resolve active image from selected flavor or primary product image
@@ -83,7 +85,7 @@ function ProductLoopCard({
               src={image.url}
               alt={name}
               fill
-              className="object-contain p-2 sm:p-3 scale-[1.18] sm:scale-[1.14] md:scale-110 group-hover:scale-[1.24] transition-transform duration-500"
+              className="object-contain p-2.5 sm:p-3.5 group-hover:scale-105 transition-transform duration-500"
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             />
           ) : (
@@ -351,7 +353,7 @@ export default function ProductsClient({
                   : 'bg-space-900 text-muted border-white/5 hover:border-alien-green/40 hover:text-white'
               )}
             >
-              {getLocalizedField(cat.name, locale)}
+              {getLocalizedCategoryName(cat.slug, cat.name, locale)}
             </Link>
           ))}
         </div>

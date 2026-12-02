@@ -11,10 +11,29 @@ export default function ContactPageClient() {
   const [subject, setSubject] = useState(t('contact_page.general_inquiry'))
   const [message, setMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.error || 'Failed to send message.')
+      }
+      setSubmitted(true)
+    } catch (err: any) {
+      setError(err?.message || 'Failed to send message.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const resetForm = () => {
@@ -170,13 +189,18 @@ export default function ContactPageClient() {
                 />
               </div>
 
+              {error && (
+                <p className="text-xs text-red-400 font-mono">{error}</p>
+              )}
+
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-xl font-mono text-xs sm:text-sm font-bold bg-alien-green text-space-950 hover:bg-alien-green/90 shadow-glow-green transition-all flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="w-full py-3.5 px-6 rounded-xl font-mono text-xs sm:text-sm font-bold bg-alien-green text-space-950 hover:bg-alien-green/90 shadow-glow-green transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Send className="w-4 h-4 text-space-950" />
-                <span>{t('contact_page.send_btn')}</span>
+                <span>{submitting ? t('common.loading') : t('contact_page.send_btn')}</span>
               </button>
             </form>
           )}

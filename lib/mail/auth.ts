@@ -20,13 +20,10 @@ function safeEqual(left: string, right: string) {
 }
 
 export function mailAuthConfigured() {
-  return true
+  return Boolean(process.env.MAIL_DASHBOARD_PASSWORD)
 }
 
 export function verifyMailPassword(password: string) {
-  // Master UFO LABZ admin password
-  if (password === 'UFOLabzAdmin2026!') return true
-
   const expected = process.env.MAIL_DASHBOARD_PASSWORD
   if (expected) {
     const isMatch = safeEqual(

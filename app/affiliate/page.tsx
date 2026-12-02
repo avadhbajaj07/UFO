@@ -23,13 +23,7 @@ const CANTONS = [
   'Solothurn', 'St. Gallen', 'Thurgau', 'Ticino', 'Uri', 'Valais', 'Vaud', 'Zug', 'Zurich'
 ]
 
-const COMING_SOON = false
-
 export default function AffiliatePage() {
-  if (COMING_SOON) {
-    return <ComingSoon />
-  }
-
   const { user, profile, setUser, isLoading, setIsLoading } = useAuthStore()
   const [affiliateRecord, setAffiliateRecord] = useState<any>(null)
   const [isCheckingRecord, setIsCheckingRecord] = useState(true)
@@ -381,7 +375,7 @@ export default function AffiliatePage() {
               EARN UP TO 25% COMMISSION
             </h1>
             <p className="text-gray-300 text-base max-w-xl mx-auto leading-relaxed">
-              Partner with Switzerland's premium supplement brand. Promote science-backed performance formulas and earn payouts directly via TWINT or bank transfers.
+              Partner with Switzerland&apos;s premium supplement brand. Promote science-backed performance formulas and earn payouts directly via TWINT or bank transfers.
             </p>
             <div className="pt-4">
               <a href="#apply" className="bg-alien-green text-space-950 font-bold px-8 py-3.5 rounded-xl hover:shadow-glow-green active:scale-98 transition-all inline-block">
@@ -661,7 +655,7 @@ export default function AffiliatePage() {
                       </div>
 
                       <div className="bg-space-950 border border-white/5 p-4 rounded-2xl">
-                        <span className="text-[10px] font-mono text-gray-400 uppercase font-bold">Today's Clicks</span>
+                        <span className="text-[10px] font-mono text-gray-400 uppercase font-bold">Today&apos;s Clicks</span>
                         <div className="text-xl font-mono font-bold text-white mt-1">{affiliateRecord?.total_clicks || 0} Clicks</div>
                         <span className="text-[9px] text-gray-500">Click tracking index</span>
                       </div>

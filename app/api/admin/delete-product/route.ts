@@ -1,22 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { verifyAdminRequest } from '@/lib/auth/admin';
 
 export const dynamic = 'force-dynamic';
 
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
-
 export async function DELETE(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const productId = searchParams.get('id');
-    const secret = searchParams.get('secret');
-
-    if (secret !== 'UFOLabzAdmin2026!') {
+    const auth = await verifyAdminRequest(req);
+    if (!auth.authorized) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
+    const supabaseAdmin = createAdminClient();
+    const { searchParams } = new URL(req.url);
+    const productId = searchParams.get('id');
 
     if (!productId) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });

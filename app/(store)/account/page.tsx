@@ -959,7 +959,7 @@ export default function AccountPage() {
 
                   <div className="bg-space-950 border border-white/5 p-6 rounded-3xl space-y-6">
                     <div>
-                      <h4 className="font-bold text-white text-base mb-1">Today's Intake Schedule</h4>
+                      <h4 className="font-bold text-white text-base mb-1">Today&apos;s Intake Schedule</h4>
                       <p className="text-xs text-gray-400">Log your daily supplement intake to maintain your streak and maximize performance.</p>
                     </div>
 

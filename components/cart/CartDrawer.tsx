@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { X, Trash2, Minus, Plus, ShoppingBag, ArrowRight, Shield, Sparkles } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 import { useTranslation, Link } from '@/lib/i18n'
-import { SHIPPING_CONFIG } from '@/lib/config/pricing'
+import { SHIPPING_CONFIG, getCanonicalUnitPrice } from '@/lib/config/pricing'
 import { PREORDER_CONFIG } from '@/lib/config/preorder'
 import { getLocalizedField } from '@/types'
 import { getProductDisplayName } from '@/lib/products'
@@ -31,10 +31,10 @@ export default function CartDrawer() {
   }, [isOpen])
 
   // Shipping threshold based on active currency/country: CH = CHF 75, Europe = €50
-  const freeThreshold = currency === 'EUR' ? SHIPPING_CONFIG.eu.freeThreshold : SHIPPING_CONFIG.switzerland.freeThreshold
-  const discountedSubtotal = Math.max(0, breakdown.subtotal - (breakdown.stack_discount || 0))
+  const freeThreshold = breakdown.free_shipping_threshold || (currency === 'EUR' ? SHIPPING_CONFIG.eu.freeThreshold : SHIPPING_CONFIG.switzerland.freeThreshold)
+  const discountedSubtotal = Math.max(0, breakdown.subtotal - (breakdown.discount_amount || 0))
   const shippingProgress = Math.min(100, (discountedSubtotal / freeThreshold) * 100)
-  const remaining = Math.max(0, freeThreshold - discountedSubtotal)
+  const remaining = breakdown.amount_until_free_shipping ?? Math.max(0, freeThreshold - discountedSubtotal)
 
   return (
     <>
@@ -56,7 +56,7 @@ export default function CartDrawer() {
         aria-label="Shopping cart"
         className={cn(
           'fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-space-900 border-l border-muted/10 shadow-2xl flex flex-col transition-transform duration-300 ease-out',
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+          isOpen ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none invisible'
         )}
       >
         {/* Header */}
@@ -136,7 +136,7 @@ export default function CartDrawer() {
               const rawName = getLocalizedField(product.name, locale)
               const name = getProductDisplayName(product.slug, stripFlavorSuffix(rawName))
               const image = product.images?.[0]?.url || '/images/ufo-logo-new.png'
-              const unitPrice = variant.price || product.base_price || 0
+              const unitPrice = getCanonicalUnitPrice(product.slug || '', currency, variant.price || product.base_price || 0)
 
               return (
                 <div

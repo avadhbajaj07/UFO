@@ -55,11 +55,13 @@ export function getCleanTagline(product: { slug?: string; tagline?: any } | null
     return locale === 'fr' ? 'Sommeil stellaire. Récupération profonde.' :
            locale === 'de' ? 'Stellarer Schlaf. Tiefe Erholung.' :
            locale === 'it' ? 'Sonno stellare. Recupero profondo.' :
+           locale === 'es' ? 'Sueño estelar. Recuperación profunda.' :
+           locale === 'pt' ? 'Sono estelar. Recuperação profunda.' :
            'Stellar sleep. Deep recovery.'
   }
 
   if (typeof product.tagline === 'object' && product.tagline) {
-    return product.tagline[locale] || product.tagline.fr || product.tagline.en || product.tagline.de || product.tagline.it || ''
+    return product.tagline[locale] || product.tagline.fr || product.tagline.en || product.tagline.de || product.tagline.it || product.tagline.es || product.tagline.pt || ''
   }
   if (typeof product.tagline === 'string') {
     return product.tagline

@@ -1,38 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { CORE_PRODUCTS_PRICING } from '@/lib/config/pricing'
+import { verifyAdminRequest } from '@/lib/auth/admin'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url)
-    const secret = searchParams.get('secret')
-
-    // Allow secret auth or authenticated admin session
-    let isAuthorized = secret === 'UFOLabzAdmin2026!'
-
-    if (!isAuthorized) {
-      const supabase = createClient()
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
-
-      if (user) {
-        const { data: profile } = (await supabase
-          .from('profiles')
-          .select('role')
-          .eq('id', user.id)
-          .single()) as any
-
-        if (profile && (profile.role === 'admin' || profile.role === 'super_admin')) {
-          isAuthorized = true
-        }
-      }
-    }
-
-    if (!isAuthorized) {
+    const auth = await verifyAdminRequest(req)
+    if (!auth.authorized) {
       return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
     }
 

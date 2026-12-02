@@ -18,6 +18,7 @@ import { PREORDER_CONFIG } from '@/lib/config/preorder'
 import { getProductFlavors } from '@/lib/config/flavors'
 import { getProductDisplayName } from '@/lib/products'
 import { stripFlavorSuffix, getProductFormat, getCleanTagline } from '@/lib/products/format'
+import { getLocalizedProductCopy } from '@/lib/products/translations'
 import { getLocalizedField } from '@/types'
 import { useCart } from '@/hooks/useCart'
 import { cn } from '@/lib/utils'
@@ -104,6 +105,13 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
   const [aiMessages, setAiMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string }>>([])
   const [aiInput, setAiInput] = useState('')
   const [isAiWidgetTyping, setIsAiWidgetTyping] = useState(false)
+  const [bundleChecked, setBundleChecked] = useState([true, true]) // Stack item 1 & 2
+  const [lightboxImage, setLightboxImage] = useState<{
+    url: string;
+    title: string;
+    subtitle?: string;
+    tag?: string;
+  } | null>(null)
 
   // Countdown timer for delivery
   const [timeLeft, setTimeLeft] = useState({ hours: 4, minutes: 22 })
@@ -274,10 +282,11 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
 
   const rawName = safeText(product.name)
   const name = getProductDisplayName(product.slug, stripFlavorSuffix(rawName))
-  const tagline = getCleanTagline(product, locale)
+  const localizedCopy = getLocalizedProductCopy(product, locale)
+  const tagline = localizedCopy.tagline || getCleanTagline(product, locale)
   const formatPill = getProductFormat(product)
-  const desc = safeText(product.description)
-  const shortDesc = safeText(product.short_description)
+  const desc = localizedCopy.description || safeText(product.description)
+  const shortDesc = localizedCopy.short_description || safeText(product.short_description)
   const keyBenefits = Array.isArray(product.schema_markup?.key_benefits) && product.schema_markup.key_benefits.length > 0
     ? product.schema_markup.key_benefits
     : [
@@ -309,7 +318,6 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
   const pointsEarned = Math.round(totalFinalPrice * 10)
 
   // Bundles (Frequently Bought Together)
-  const [bundleChecked, setBundleChecked] = useState([true, true]) // Stack item 1 & 2
   const stacks = product.stacks ?? []
 
   const getBundleTotal = () => {
@@ -368,14 +376,6 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
   const posters = getProductPosters(productSlug)
   const displayImages = ensureProductImages(product || serverProduct)
   const mainImageUrl = displayImages?.[selectedImageIndex]?.url ?? displayImages?.[0]?.url ?? product?.images?.[0]?.url
-
-  // Full-screen image lightbox modal state
-  const [lightboxImage, setLightboxImage] = useState<{
-    url: string;
-    title: string;
-    subtitle?: string;
-    tag?: string;
-  } | null>(null)
 
   return (
     <div className="pt-16 min-h-screen bg-space-950 text-white selection:bg-alien-green selection:text-space-950 overflow-x-hidden">

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { Providers } from '@/components/providers'
+import { DEFAULT_LOCALE, isValidLocale, LOCALE_METAS, Locale } from '@/lib/i18n/config'
+import type { SupportedCurrency } from '@/lib/config/pricing'
 import './globals.css'
 import '@/components/alien-fx/alien-fx.css'
 
@@ -55,8 +58,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const hdrs = headers()
+  const rawLocale = hdrs.get('x-locale')
+  const initialLocale: Locale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
+  const rawCurrency = hdrs.get('x-user-currency')
+  const initialCurrency: SupportedCurrency = rawCurrency === 'EUR' ? 'EUR' : 'CHF'
+  const htmlLang = LOCALE_METAS[initialLocale]?.htmlLang || 'fr-CH'
+
   return (
-    <html lang="en" className="dark">
+    <html lang={htmlLang} className="dark">
       <head>
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6QTB4VF" />
         <script
@@ -70,7 +80,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Providers>
+        <Providers initialLocale={initialLocale} initialCurrency={initialCurrency}>
           <noscript>
             <iframe
               src="https://www.googletagmanager.com/ns.html?id=GTM-K6QTB4VF"

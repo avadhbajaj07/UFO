@@ -107,8 +107,8 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    // 3. System fallback promo codes
-    if (upperCode === 'UFO99' || upperCode === 'ALIEN99') {
+    // 3. System fallback promo codes (test codes restricted to non-production)
+    if (process.env.NODE_ENV !== 'production' && (upperCode === 'UFO99' || upperCode === 'ALIEN99')) {
       const discount = Math.round(subtotal * 0.99 * 100) / 100
       return NextResponse.json({
         valid: true,

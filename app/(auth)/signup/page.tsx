@@ -118,7 +118,7 @@ function SignupForm() {
           </div>
           <h2 className="font-display text-3xl tracking-wider text-white mb-3">CHECK YOUR EMAIL</h2>
           <p className="text-muted text-sm mb-6">
-            We've sent a verification link to <strong className="text-white">{email}</strong>.
+            We&apos;ve sent a verification link to <strong className="text-white">{email}</strong>.
             Click it to activate your UFO LABZ account and sign in instantly.
           </p>
           <Link href="/login" className="btn-outline">

@@ -16,9 +16,8 @@ export async function GET(req: NextRequest) {
     const isAuthorized =
       isDev ||
       isVercelCron ||
-      (cronSecret && authHeader === `Bearer ${cronSecret}`) ||
-      (cronSecret && querySecret === cronSecret) ||
-      querySecret === 'UFOLabzAdmin2026!';
+      Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`) ||
+      Boolean(cronSecret && querySecret === cronSecret);
 
     if (!isAuthorized) {
       return NextResponse.json(

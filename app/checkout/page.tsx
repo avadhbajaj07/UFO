@@ -59,14 +59,8 @@ const EU_COUNTRIES = [
 ]
 
 const STRIPE_PENDING_ORDER_KEY = 'ufolabz_pending_stripe_order'
-// Set to false for live production launch
-const COMING_SOON = false
 
 export default function CheckoutPage() {
-  if (COMING_SOON) {
-    return <ComingSoon />
-  }
-
   const { currency: geoCurrency, country: geoCountry, setCurrency: setGlobalCurrency } = useCurrency()
   const { t, locale } = useTranslation()
 
@@ -401,12 +395,22 @@ export default function CheckoutPage() {
 
       try {
         const storedPayload = localStorage.getItem(STRIPE_PENDING_ORDER_KEY)
-        if (!storedPayload) {
-          throw new Error('We could not find the pending order details for this Stripe payment.')
+        const orderPayload = storedPayload ? JSON.parse(storedPayload) : {}
+        const res = await fetch('/api/checkout/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...orderPayload,
+            stripeSessionId: sessionId,
+          }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) {
+          throw new Error(data.error || 'Unable to verify the Stripe payment.')
         }
-
-        const orderPayload = JSON.parse(storedPayload)
-        await completeOrder(orderPayload, sessionId)
+        setOrderNumber(data.orderNumber || orderPayload.orderNumber || '')
+        setOrderSuccess(true)
+        clearCart()
         localStorage.removeItem(STRIPE_PENDING_ORDER_KEY)
         window.history.replaceState({}, '', '/checkout')
       } catch (err: any) {

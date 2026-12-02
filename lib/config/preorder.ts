@@ -8,6 +8,11 @@ export const PREORDER_CONFIG = {
   // Global Pre-order mode flag (env fallback to true)
   isPreorderMode: process.env.NEXT_PUBLIC_PREORDER_MODE !== 'false',
 
+  // Batch 01 Pre-order deadline in Europe/Zurich timezone (CET = UTC+1 in Dec, CEST = UTC+2 in summer)
+  // Configurable via NEXT_PUBLIC_PREORDER_DEADLINE (ISO 8601 with offset, e.g. 2026-12-07T23:59:59+01:00)
+  batchDeadlineIso: process.env.NEXT_PUBLIC_PREORDER_DEADLINE || '2026-12-07T23:59:59+01:00',
+  timezone: 'Europe/Zurich',
+
   // Estimated Ship Date placeholder (to be confirmed by merchant)
   estimatedShipDate: '2nd Week of December 2026 (Batch 01)',
   estimatedShipNotice: 'Laboratory formulation in progress. Expected dispatch: 2nd Week of December 2026.',

@@ -992,7 +992,7 @@ export default function AdminPage() {
     if (!confirm(`⚠️ PERMANENT DELETE\n\nAre you sure you want to permanently delete "${productName}"?\n\nThis will remove the product and ALL related data (images, variants, FAQs, nutrition facts, reviews, etc.) from the database.\n\nThis action CANNOT be undone.`)) return
 
     try {
-      const res = await fetch(`/api/admin/delete-product?id=${id}&secret=UFOLabzAdmin2026!`, {
+      const res = await fetch(`/api/admin/delete-product?id=${id}`, {
         method: 'DELETE',
       })
       const data = await res.json()
@@ -1042,7 +1042,6 @@ export default function AdminPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-secret': 'UFOLabzAdmin2026!',
         },
         body: JSON.stringify({
           przl: [serviceCode],
@@ -3837,7 +3836,7 @@ export default function AdminPage() {
 
                     {payoutsList.length === 0 ? (
                       <div className="p-8 text-center text-gray-500 text-xs">
-                        No athlete withdrawal requests submitted yet. When an athlete clicks "Request Payout" in their partner dashboard, it will appear here for one-click approval.
+                        No athlete withdrawal requests submitted yet. When an athlete clicks &quot;Request Payout&quot; in their partner dashboard, it will appear here for one-click approval.
                       </div>
                     ) : (
                       <table className="w-full text-left border-collapse">

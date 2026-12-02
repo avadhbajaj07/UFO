@@ -7,6 +7,7 @@ import {
 } from '@/lib/checkout/amounts'
 import { isStripeConfigured, stripe } from '@/lib/stripe'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient as createServerSupabase } from '@/lib/supabase/server'
 import { PREORDER_CONFIG } from '@/lib/config/preorder'
 
 function getBaseUrl(req: NextRequest) {
@@ -108,8 +109,27 @@ export async function POST(req: NextRequest) {
     }
 
     const baseUrl = getBaseUrl(req)
-    const validStripeLocales = ['fr', 'en', 'de', 'it', 'auto'] as const
+    const validStripeLocales = ['fr', 'en', 'de', 'it', 'es', 'pt', 'auto'] as const
     const stripeLocale = validStripeLocales.includes(locale as any) ? (locale as Stripe.Checkout.SessionCreateParams.Locale) : 'fr'
+
+    // Resolve authenticated profile_id & referral cookie server-side
+    let authProfileId = ''
+    try {
+      const supabaseUser = createServerSupabase()
+      const { data: { user } } = await supabaseUser.auth.getUser()
+      authProfileId = user?.id || ''
+    } catch {}
+
+    const referralCode = req.cookies.get('ufo_referral_code')?.value || ''
+    const compactItems = (items as any[]).map((it) => ({
+      p: it.productId || '',
+      v: it.variantId || it.variant?.id || '',
+      s: it.slug || it.variant?.product?.slug || '',
+      k: it.sku || it.variant?.sku || '',
+      q: Math.max(1, Math.floor(Number(it.quantity || 1))),
+    }))
+    const itemsJson = JSON.stringify(compactItems).slice(0, 500)
+    const shippingAddressJson = JSON.stringify(body.shippingAddress || {}).slice(0, 500)
 
     const sessionParams: Stripe.Checkout.SessionCreateParams = {
       mode: 'payment',
@@ -124,10 +144,16 @@ export async function POST(req: NextRequest) {
       billing_address_collection: 'auto',
       metadata: {
         order_number: orderNumber,
+        email,
+        full_name: String(fullName || '').slice(0, 120),
+        phone: String(body.phone || '').slice(0, 40),
         requested_payment_method: paymentMethod,
         currency: totals.currency,
         locale: stripeLocale,
+        country: String(country || (totals.currency === 'EUR' ? 'FR' : 'CH')).slice(0, 20),
+        shipping_method: String(shippingMethod || 'standard'),
         delivery_method: totals.deliveryMethod,
+        carbon_offset: String(Boolean(carbonOffset)),
         preorder: 'true',
         preorder_mode: String(PREORDER_CONFIG.isPreorderMode),
         estimated_ship_date: PREORDER_CONFIG.estimatedShipDate,
@@ -135,7 +161,11 @@ export async function POST(req: NextRequest) {
         stack_discount_amount: String(totals.stackDiscountAmount),
         applied_discount_type: totals.appliedDiscountType,
         coupon_code: couponCode || '',
+        referral_code: referralCode,
+        profile_id: authProfileId,
         stack_id: String(body.stackId || ''),
+        items_json: itemsJson,
+        shipping_address_json: shippingAddressJson,
       },
       payment_intent_data: {
         metadata: {

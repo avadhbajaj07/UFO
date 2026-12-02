@@ -3,8 +3,18 @@ import React, { useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAuthStore } from '@/store/auth'
 import { I18nProvider } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n/config'
+import type { SupportedCurrency } from '@/lib/config/pricing'
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  initialLocale,
+  initialCurrency,
+}: {
+  children: React.ReactNode
+  initialLocale?: Locale
+  initialCurrency?: SupportedCurrency
+}) {
   const { setUser, setProfile, setIsLoading } = useAuthStore()
 
   useEffect(() => {
@@ -62,5 +72,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, [setUser, setProfile, setIsLoading])
 
-  return <I18nProvider>{children}</I18nProvider>
+  return (
+    <I18nProvider initialLocale={initialLocale} initialCurrency={initialCurrency}>
+      {children}
+    </I18nProvider>
+  )
 }

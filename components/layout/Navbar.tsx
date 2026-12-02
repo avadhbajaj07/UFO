@@ -5,13 +5,14 @@ import { ShoppingBag, User, Search, Menu, X, Home, Compass, Zap, Globe, ChevronD
 import { useState, useRef, useEffect } from 'react'
 import { useCartCount, useCartStore } from '@/store/cart'
 import { useAuthStore } from '@/store/auth'
-import { useTranslation, Link, LOCALES, LOCALE_METAS, Locale } from '@/lib/i18n'
+import { useTranslation, Link, LOCALES, LOCALE_METAS, Locale, stripLocalePrefix } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import FxLink from '@/components/alien-fx/FxLink'
 import { playAlienFx } from '@/components/alien-fx/alien-fx'
 
 export default function Navbar() {
-  const pathname = usePathname() || ''
+  const rawPathname = usePathname() || ''
+  const pathname = stripLocalePrefix(rawPathname) || '/'
   const [mobileOpen, setMobileOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
   const langRef = useRef<HTMLDivElement>(null)

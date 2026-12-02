@@ -91,13 +91,22 @@ export function I18nProvider({
     }
   }, [pathname])
 
-  // Read cookies on mount for client hydration
+  // Sync <html lang> attribute with active locale
   useEffect(() => {
     try {
-      const matchLoc = document.cookie.match(/(^|;\s*)NEXT_LOCALE=([^;]+)/)
-      if (matchLoc && isValidLocale(matchLoc[2])) {
-        // If on default root without prefix, don't force redirect, but sync state
-        setLocaleState(matchLoc[2])
+      document.documentElement.lang = LOCALE_METAS[locale]?.htmlLang || locale
+    } catch {}
+  }, [locale])
+
+  // Read cookies on mount for client hydration (never override explicit URL locale prefix)
+  useEffect(() => {
+    try {
+      const hasExplicitUrlPrefix = /^\/(en|de|it|es|pt)(\/|$)/.test(pathname || '')
+      if (!hasExplicitUrlPrefix && !initialLocale) {
+        const matchLoc = document.cookie.match(/(^|;\s*)NEXT_LOCALE=([^;]+)/)
+        if (matchLoc && isValidLocale(matchLoc[2])) {
+          setLocaleState(matchLoc[2])
+        }
       }
       const matchCur = document.cookie.match(/(^|;\s*)ufo_currency=([^;]+)/)
       if (matchCur && (matchCur[2] === 'CHF' || matchCur[2] === 'EUR')) {

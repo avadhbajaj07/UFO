@@ -10,6 +10,7 @@ import { getProductFlavors } from '@/lib/config/flavors'
 import { getProductDisplayName } from '@/lib/products'
 import { getLocalizedField } from '@/types'
 import { stripFlavorSuffix, getProductFormat, getCleanTagline } from '@/lib/products/format'
+import { getLocalizedProductCopy } from '@/lib/products/translations'
 import { useCart } from '@/hooks/useCart'
 import { cn } from '@/lib/utils'
 
@@ -31,7 +32,8 @@ function ProductCard({ product }: { product: any }) {
   const color = activeFlavor?.color ?? product.product_color ?? '#00FF88'
   const rawName = getLocalizedField(product.name, locale)
   const name = getProductDisplayName(product.slug, stripFlavorSuffix(rawName))
-  const tagline = getCleanTagline(product, locale)
+  const localizedCopy = getLocalizedProductCopy(product, locale)
+  const tagline = localizedCopy.tagline || getCleanTagline(product, locale)
   const formatPill = getProductFormat(product)
 
   // Resolve active canister image from selected flavor or primary image

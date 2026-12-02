@@ -18,7 +18,7 @@ const EmailResultsSchema = z.object({
   heroInterpretation: z.string().default(''),
   progressPercent: z.number().min(0).max(100).optional(),
   inputs: z.record(z.union([z.string(), z.number()])).default({}),
-  locale: z.enum(['fr', 'en', 'de', 'it']).default('fr'),
+  locale: z.enum(['fr', 'en', 'de', 'it', 'es', 'pt']).default('fr'),
   currency: z.enum(['CHF', 'EUR']).default('CHF'),
   marketingConsent: z.boolean().default(false),
   honeypot: z.string().optional(),

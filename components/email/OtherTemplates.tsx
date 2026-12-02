@@ -46,7 +46,7 @@ export function PasswordReset({ customerName, resetUrl }: PasswordResetProps) {
         Dear {customerName || 'Athlete'},
       </Text>
       <Text style={{ fontSize: '15px', lineHeight: '1.6', color: '#d1d1d6', margin: '0 0 24px 0' }}>
-        We received a request to reset your password. If you didn't make this request, you can safely ignore this email.
+        We received a request to reset your password. If you didn&apos;t make this request, you can safely ignore this email.
         Otherwise, click the button below to choose a new password:
       </Text>
       <Section style={{ textAlign: 'center', margin: '24px 0' }}>
@@ -55,7 +55,7 @@ export function PasswordReset({ customerName, resetUrl }: PasswordResetProps) {
         </Link>
       </Section>
       <Text style={{ fontSize: '12px', color: '#66667a', marginTop: '24px' }}>
-        If the button doesn't work, copy and paste this URL: <br />
+        If the button doesn&apos;t work, copy and paste this URL: <br />
         <Link href={resetUrl} style={{ color: '#ff8c00', textDecoration: 'underline' }}>{resetUrl}</Link>
       </Text>
     </BaseLayout>
@@ -185,7 +185,7 @@ export function ReviewRequest({ customerName, productName, reviewUrl }: ReviewRe
         Dear {customerName},
       </Text>
       <Text style={{ fontSize: '15px', lineHeight: '1.6', color: '#d1d1d6', margin: '0 0 24px 0' }}>
-        Now that you've had time to test **{productName}**, we would love to get your performance feedback. 
+        Now that you&apos;ve had time to test **{productName}**, we would love to get your performance feedback. 
         Your review helps the rest of the crew choose their formulas! Click below to write a review:
       </Text>
       <Section style={{ textAlign: 'center', margin: '24px 0' }}>
@@ -376,7 +376,7 @@ export function ReplenishmentEmail({ customerName, productName, reorderUrl }: Re
       </Text>
       <Text style={{ fontSize: '15px', lineHeight: '1.6', color: '#d1d1d6', margin: '0 0 24px 0' }}>
         According to our telemetry logs, you should be approaching the end of your recent **{productName}** supplies.
-        Don't let your performance levels drop. Reorder your fresh batch in a single click:
+        Don&apos;t let your performance levels drop. Reorder your fresh batch in a single click:
       </Text>
       <Section style={{ textAlign: 'center', margin: '24px 0' }}>
         <Link href={reorderUrl} className="btn-primary">

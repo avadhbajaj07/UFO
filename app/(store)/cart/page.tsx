@@ -50,10 +50,10 @@ export default function CartPage() {
   }
 
   const freeThreshold =
-    currency === 'EUR' ? SHIPPING_CONFIG.eu.freeThreshold : SHIPPING_CONFIG.switzerland.freeThreshold
-  const discountedSubtotal = Math.max(0, breakdown.subtotal - (breakdown.stack_discount || 0))
+    breakdown.free_shipping_threshold || (currency === 'EUR' ? SHIPPING_CONFIG.eu.freeThreshold : SHIPPING_CONFIG.switzerland.freeThreshold)
+  const discountedSubtotal = Math.max(0, breakdown.subtotal - (breakdown.discount_amount || 0))
   const shippingProgress = Math.min(100, (discountedSubtotal / freeThreshold) * 100)
-  const remaining = Math.max(0, freeThreshold - discountedSubtotal)
+  const remaining = breakdown.amount_until_free_shipping ?? Math.max(0, freeThreshold - discountedSubtotal)
 
   const totalUnits = items.reduce((acc, i) => acc + i.quantity, 0)
   const localizedNudge =
