@@ -163,6 +163,7 @@ export default function CartPage() {
                           src={product.images?.[0]?.url || product.og_image_url}
                           alt={name}
                           fill
+                          sizes="(max-width: 640px) 100vw, 96px"
                           className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (

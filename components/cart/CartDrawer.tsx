@@ -149,6 +149,7 @@ export default function CartDrawer() {
                       src={image}
                       alt={name}
                       fill
+                      sizes="64px"
                       className="object-contain p-1"
                     />
                   </div>

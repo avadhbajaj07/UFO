@@ -805,6 +805,7 @@ export default function BuildYourStackClient({
                               src={item.imageUrl}
                               alt={item.name}
                               fill
+                              sizes="80px"
                               className="object-contain"
                             />
                           </div>
@@ -844,6 +845,7 @@ export default function BuildYourStackClient({
                           src={item.imageUrl}
                           alt={item.name}
                           fill
+                          sizes="48px"
                           className="object-contain"
                         />
                       </div>
@@ -1192,6 +1194,7 @@ export default function BuildYourStackClient({
                             src={item.imageUrl}
                             alt={item.name}
                             fill
+                            sizes="140px"
                             className="object-contain"
                           />
                         </div>
