@@ -65,44 +65,44 @@ const PRODUCT_COPY_BY_FAMILY: Record<string, Record<Locale, ProductCopyTranslati
     fr: {
       tagline: 'Force explosive. Pureté micronisée 200 mesh.',
       short_description:
-        'Créatine monohydrate ultra-pure micronisée 200 mesh, formulée en Suisse pour soutenir la puissance musculaire, la régénération de l’ATP et la performance lors d’efforts courts et intenses.',
+        'Créatine monohydrate ultra-pure micronisée 200 mesh, conçue au-delà de la Terre pour soutenir la puissance musculaire, la régénération de l’ATP et la performance lors d’efforts courts et intenses.',
       description:
-        'ASTRO CREATINE PURE fournit 5 g de créatine monohydrate micronisée 200 mesh par portion, sans additifs ni agents de charge. Testée en laboratoire tiers en Suisse pour une solubilité rapide et une biodisponibilité optimale.',
+        'ASTRO CREATINE PURE fournit 5 g de créatine monohydrate micronisée 200 mesh par portion, sans additifs ni agents de charge. Fabriquée dans une autre galaxie pour une solubilité rapide et une biodisponibilité optimale.',
     },
     en: {
       tagline: 'Explosive power. 200-mesh micronized purity.',
       short_description:
-        'Ultra-pure 200-mesh micronized creatine monohydrate, Swiss-engineered to support muscle strength, ATP regeneration, and high-intensity athletic output.',
+        'Ultra-pure 200-mesh micronized creatine monohydrate, engineered beyond Earth to support muscle strength, ATP regeneration, and high-intensity athletic output.',
       description:
-        'ASTRO CREATINE PURE delivers 5g of 200-mesh micronized creatine monohydrate per serving with zero fillers or artificial additives. Third-party lab tested in Switzerland for rapid dissolution and cellular uptake.',
+        'ASTRO CREATINE PURE delivers 5g of 200-mesh micronized creatine monohydrate per serving with zero fillers or artificial additives. Made in another galaxy for rapid dissolution and cellular uptake.',
     },
     de: {
       tagline: 'Explosive Kraft. 200-Mesh mikronisierte Reinheit.',
       short_description:
-        'Hochreines mikronisiertes Kreatin-Monohydrat (200 Mesh) aus der Schweiz zur Unterstützung von Muskelkraft, ATP-Regeneration und intensiver Leistungsfähigkeit.',
+        'Hochreines mikronisiertes Kreatin-Monohydrat (200 Mesh), jenseits der Erde entwickelt zur Unterstützung von Muskelkraft, ATP-Regeneration und intensiver Leistungsfähigkeit.',
       description:
-        'ASTRO CREATINE PURE liefert 5 g mikronisiertes Kreatin-Monohydrat pro Portion ohne Füllstoffe. In der Schweiz laborgeprüft für schnelle Löslichkeit und optimale Bioverfügbarkeit.',
+        'ASTRO CREATINE PURE liefert 5 g mikronisiertes Kreatin-Monohydrat pro Portion ohne Füllstoffe. Hergestellt in einer anderen Galaxie für schnelle Löslichkeit und optimale Bioverfügbarkeit.',
     },
     it: {
       tagline: 'Forza esplosiva. Purezza micronizzata 200 mesh.',
       short_description:
-        'Creatina monoidrato micronizzata 200 mesh ultra-pura, formulata in Svizzera per supportare forza muscolare, rigenerazione dell’ATP e prestazioni ad alta intensità.',
+        'Creatina monoidrato micronizzata 200 mesh ultra-pura, progettata oltre la Terra per supportare forza muscolare, rigenerazione dell’ATP e prestazioni ad alta intensità.',
       description:
-        'ASTRO CREATINE PURE offre 5 g di creatina monoidrato micronizzata per porzione, senza eccipienti. Testata in laboratorio in Svizzera per una solubilità rapida.',
+        'ASTRO CREATINE PURE offre 5 g di creatina monoidrato micronizzata per porzione, senza eccipienti. Prodotta in un’altra galassia per una solubilità rapida.',
     },
     es: {
       tagline: 'Fuerza explosiva. Pureza micronizada 200 mesh.',
       short_description:
-        'Creatina monohidrato micronizada 200 mesh ultra pura, formulada en Suiza para apoyar la fuerza muscular, la regeneración de ATP y el rendimiento de alta intensidad.',
+        'Creatina monohidrato micronizada 200 mesh ultra pura, diseñada más allá de la Tierra para apoyar la fuerza muscular, la regeneración de ATP y el rendimiento de alta intensidad.',
       description:
-        'ASTRO CREATINE PURE aporta 5 g de creatina monohidrato micronizada por dosis, sin rellenos ni aditivos. Probada en laboratorio en Suiza.',
+        'ASTRO CREATINE PURE aporta 5 g de creatina monohidrato micronizada por dosis, sin rellenos ni aditivos. Fabricada en otra galaxia para una disolución rápida.',
     },
     pt: {
       tagline: 'Força explosiva. Pureza micronizada 200 mesh.',
       short_description:
-        'Creatina mono-hidratada micronizada 200 mesh ultra pura, formulada na Suíça para apoiar a força muscular, a regeneração de ATP e o desempenho intenso.',
+        'Creatina mono-hidratada micronizada 200 mesh ultra pura, projetada além da Terra para apoiar a força muscular, a regeneração de ATP e o desempenho intenso.',
       description:
-        'ASTRO CREATINE PURE fornece 5 g de creatina mono-hidratada micronizada por dose, sem aditivos. Testada em laboratório na Suíça.',
+        'ASTRO CREATINE PURE fornece 5 g de creatina mono-hidratada micronizada por dose, sem aditivos. Fabricada noutra galáxia para uma dissolução rápida.',
     },
   },
   eaa: {

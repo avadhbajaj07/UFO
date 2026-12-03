@@ -285,7 +285,7 @@ export default function CartDrawer() {
 
             <div className="pt-1 text-[10px] text-gray-500 text-center flex items-center justify-center gap-1">
               <Shield className="w-3 h-3 text-alien-green shrink-0" />
-              <span>100% Swiss Quality · </span>
+              <span>Made in Another Galaxy · </span>
               <Link href="/pages/pre-order" onClick={closeCart} className="text-alien-green hover:underline">
                 {t('footer.preorder_policy')}
               </Link>

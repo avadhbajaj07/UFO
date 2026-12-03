@@ -95,7 +95,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What does Pre-Order mean and when will my stack ship?',
-    a: 'Every UFO LABZ formula is currently in Swiss Batch 01 production. Pre-ordering reserves your batch allocation directly from our manufacturing laboratory. Batch 01 dispatch begins in the 2nd week of December 2026. You may cancel your pre-order anytime prior to shipment for an instant 100% full refund.',
+    a: 'Every UFO LABZ formula is currently in Batch 01 production. Pre-ordering reserves your batch allocation directly from our Earth-based distribution centers. Batch 01 dispatch begins in the 2nd week of December 2026. You may cancel your pre-order anytime prior to shipment for an instant 100% full refund.',
   },
 ]
 
@@ -1321,8 +1321,8 @@ export default function BuildYourStackClient({
           </h2>
 
           <p className="text-gray-400 text-xs sm:text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-            Be the first to receive notifications when Swiss Batch 01 dispatches, plus exclusive
-            access to future limited product drops and laboratory research releases.
+            Be the first to receive notifications when Batch 01 dispatches, plus exclusive
+            access to future limited product drops and cosmic formula releases.
           </p>
 
           <form onSubmit={handleEmailSignup} className="max-w-md mx-auto space-y-4">

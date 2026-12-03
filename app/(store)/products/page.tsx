@@ -7,7 +7,7 @@ import { redirect } from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'Shop Supplements | UFO LABZ',
-  description: 'Power your workouts with premium Swiss-engineered sports supplements. Explore UFO LABZ Creatine, Pre-Workout, and Amino Acid formulas.',
+  description: 'Power your workouts with UFO LABZ sports nutrition — made in another galaxy, engineered beyond Earth. Explore Creatine, Pre-Workout, and Amino Acid formulas.',
   alternates: { canonical: 'https://ufolabz.com/products' },
 }
 

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Build Your Stack — Save up to 15% | UFO LABZ',
     description:
-      'Curate your personal protocol of clinical-grade Swiss supplements. Bundle 2 to save 10%, or 3+ to save 15%. Pre-order Batch 01 now.',
+      'Curate your personal protocol of precision UFO LABZ supplements. Bundle 2 to save 10%, or 3+ to save 15%. Pre-order Batch 01 now.',
     url: 'https://ufolabz.com/build-your-stack',
     type: 'website',
     images: [
@@ -247,7 +247,7 @@ export default async function BuildYourStackPage() {
     '@type': 'Product',
     name: 'UFO LABZ Custom Protocol Stack',
     description:
-      'Curate your personal protocol of clinical-grade Swiss supplements with automatic volume discounts up to 15% off.',
+      'Curate your personal protocol of precision UFO LABZ supplements with automatic volume discounts up to 15% off.',
     brand: {
       '@type': 'Brand',
       name: 'UFO LABZ',

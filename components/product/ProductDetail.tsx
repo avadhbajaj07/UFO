@@ -30,9 +30,9 @@ interface Props {
 }
 
 const CERTIFICATIONS = [
-  { name: 'GMP Certified', icon: Award, desc: 'Good Manufacturing Practices' },
-  { name: 'ISO Certified', icon: Shield, desc: 'ISO 9001 quality standards' },
-  { name: 'Lab Tested', icon: FlaskConical, desc: 'Third-party purity verified' },
+  { name: 'Precision Formula', icon: Award, desc: 'Crafted with attention to detail' },
+  { name: 'Out of This World', icon: Shield, desc: 'Inspired by another galaxy' },
+  { name: 'Transparent Label', icon: FlaskConical, desc: 'Zero proprietary blends' },
   { name: 'Vegan', icon: Check, desc: '100% plant-based' },
   { name: 'Gluten Free', icon: Check, desc: 'No wheat or gluten' },
   { name: 'Non-GMO', icon: Check, desc: 'Genetically modified organism free' }
@@ -41,8 +41,8 @@ const CERTIFICATIONS = [
 const TRUST_BADGES = [
   { text: 'Secure Checkout', icon: Shield, desc: 'SSL Encrypted payment systems' },
   { text: 'Final Sale', icon: RefreshCw, desc: 'No returns unless damaged' },
-  { text: 'Fast Shipping', icon: Truck, desc: 'Next day Swiss dispatch' },
-  { text: '100% Authentic', icon: Award, desc: 'Direct from UFO LABZ Swiss labs' }
+  { text: 'Lightspeed Delivery', icon: Truck, desc: 'Fast dispatch across CH & EU' },
+  { text: '100% Authentic', icon: Award, desc: 'Direct from UFO LABZ' }
 ]
 
 export default function ProductDetail({ product: serverProduct, slug }: { product: any; slug?: string }) {
@@ -220,7 +220,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
               messages: [
                 {
                   role: 'system',
-                  content: `You are an advanced UFO LABZ AI Lab Assistant, a premium sports nutrition specialist for a Swiss brand. Respond professionally and scientifically. You are assisting a client interested in the product: "${product?.name?.en || product?.title}". Short description: "${product?.short_description?.en || product?.desc}". Recommend stack details.`
+                  content: `You are an advanced UFO LABZ AI Lab Assistant, a premium sports nutrition specialist. Respond professionally and helpfully. You are assisting a client interested in the product: "${product?.name?.en || product?.title}". Short description: "${product?.short_description?.en || product?.desc}". Recommend stack details.`
                 },
                 { role: 'user', content: userText }
               ],
@@ -293,7 +293,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
         'Third-party purity tested in independent laboratories.',
         'Transparent active-ingredient matrix with clear serving guidance.',
         'Designed to support training performance, recovery, and daily consistency.',
-        'Vegan, GMP, HACCP, and gluten-free positioning where shown on pack.'
+        'Vegan, dairy-free, and gluten-free positioning where shown on pack.'
       ]
 
   const selectedVariant = product.variants?.find((v: any) => v.id === selectedVariantId) ?? product.variants?.[0]
@@ -553,7 +553,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
                         border: `1px solid ${color}40`,
                       }}
                     >
-                      {hasMultipleFlavors ? 'Signature Swiss Flavors' : 'Pure Formula'}
+                      {hasMultipleFlavors ? 'Signature Cosmic Flavors' : 'Pure Formula'}
                     </span>
                     <h2 className="font-display text-4xl md:text-5xl text-white tracking-wide uppercase leading-tight">
                       {currentFlavor?.flavorName || name}
@@ -832,7 +832,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
                 <div>
                   <h4 className="font-bold text-white text-lg">{name}</h4>
                   <p className="text-xs text-gray-400">
-                    Swiss Formulation · {formatPill}
+                    Alien Technology · {formatPill}
                   </p>
                 </div>
                 {/* Pre-order indicator */}
@@ -1120,13 +1120,13 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
             <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-alien-green/10 border border-alien-green/20 text-alien-green text-xs font-mono uppercase tracking-widest">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Swiss Lab Transparency</span>
+                <span>Formula Transparency</span>
               </div>
               <h2 className="font-display text-3xl md:text-5xl text-white uppercase tracking-wider">
                 FORMULATION BREAKDOWN & LAB INFOGRAPHICS
               </h2>
               <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                Official high-resolution documentation for {name}. Swiss-engineered mechanisms, clinical active compounds, certified nutrition panels, and usage protocols.
+                Official high-resolution documentation for {name}. Engineered beyond Earth — active compounds, nutrition panels, and usage protocols.
               </p>
             </div>
 
@@ -1462,7 +1462,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
           {/* Shipping & Returns */}
           {activeTab === 'shipping' && (
             <div className="space-y-4 animate-fade-in">
-              <h3 className="text-xl font-bold mb-4 uppercase font-display tracking-wider">Swiss Logistical Details</h3>
+              <h3 className="text-xl font-bold mb-4 uppercase font-display tracking-wider">Shipping & Logistical Details</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-space-900 border border-white/5 p-4 rounded-xl space-y-2">
                   <Truck className="w-6 h-6 text-alien-green" />
@@ -1491,7 +1491,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
       {/* ─── 6. CERTIFICATIONS & TRUST BADGES ─── */}
       <section className="py-16 bg-space-900/60 border-t border-b border-white/5">
         <div className="max-w-7xl mx-auto container-px text-center">
-          <h3 className="font-display text-2xl md:text-3xl tracking-widest text-muted text-gray-400 uppercase mb-10">SWISS QUALITY ASSURED</h3>
+          <h3 className="font-display text-2xl md:text-3xl tracking-widest text-muted text-gray-400 uppercase mb-10">OUT OF THIS WORLD QUALITY</h3>
 
           {/* Certifications grid */}
           <div className="grid grid-cols-2 md:grid-cols-6 gap-6 mb-12">
@@ -1769,7 +1769,7 @@ export default function ProductDetail({ product: serverProduct, slug }: { produc
             {lightboxImage.subtitle && (
               <div className="p-4 px-6 border-t border-white/10 bg-space-900/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
                 <p className="text-gray-300 leading-relaxed font-sans">{lightboxImage.subtitle}</p>
-                <span className="text-[11px] font-mono text-alien-green shrink-0">SWISS QUALITY PROTOCOL</span>
+                <span className="text-[11px] font-mono text-alien-green shrink-0">UFO LABZ PROTOCOL</span>
               </div>
             )}
           </div>

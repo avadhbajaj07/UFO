@@ -9,8 +9,8 @@ import type { Metadata } from 'next'
 import { sortPublicProducts } from '@/lib/products/catalog'
 
 export const metadata: Metadata = {
-  title: 'UFO LABZ — Alien Performance Technology (Pre-Order Batch 01)',
-  description: 'Premium science-backed supplements engineered for peak performance. Batch 01 pre-orders now open. Free delivery in Switzerland on orders from CHF 75.',
+  title: 'UFO LABZ | Premium Sports Nutrition — Made in Another Galaxy',
+  description: 'Explore UFO LABZ sports nutrition supplements. Engineered beyond Earth, designed for humans. Premium nutrition inspired by another galaxy.',
 }
 
 export const revalidate = 3600 // ISR: revalidate every hour

@@ -8,10 +8,10 @@ import '@/components/alien-fx/alien-fx.css'
 
 export const metadata: Metadata = {
   title: {
-    default: 'UFO LABZ | Sports Supplements Switzerland',
+    default: 'UFO LABZ | Premium Sports Nutrition — Made in Another Galaxy',
     template: '%s',
   },
-  description: 'Premium science-backed supplements engineered for peak performance. Free delivery in Switzerland on orders over CHF 75.',
+  description: 'Explore UFO LABZ sports nutrition supplements. Engineered beyond Earth, designed for humans. Premium nutrition inspired by another galaxy.',
   metadataBase: new URL('https://ufolabz.com'),
   applicationName: 'UFO LABZ',
   icons: {
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'google97d03441cbab61fc',
   },
   openGraph: {
-    title: 'UFO LABZ — Alien Performance Technology',
-    description: 'Premium science-backed supplements engineered for peak performance. Free delivery in Switzerland on orders over CHF 75.',
+    title: 'UFO LABZ | Premium Sports Nutrition — Made in Another Galaxy',
+    description: 'Explore UFO LABZ sports nutrition supplements. Engineered beyond Earth, designed for humans. Premium nutrition inspired by another galaxy.',
     url: 'https://ufolabz.com',
     siteName: 'UFO LABZ',
     images: [
@@ -51,8 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UFO LABZ — Alien Performance Technology',
-    description: 'Premium science-backed supplements engineered for peak performance. Free delivery in Switzerland on orders over CHF 75.',
+    title: 'UFO LABZ | Premium Sports Nutrition — Made in Another Galaxy',
+    description: 'Explore UFO LABZ sports nutrition supplements. Engineered beyond Earth, designed for humans. Premium nutrition inspired by another galaxy.',
     images: ['https://qhwbmniqplygipszkhcb.supabase.co/storage/v1/object/public/product-images/astro-creatine.png'],
   },
 }

@@ -16,7 +16,7 @@ export const PRODUCT_POSTERS_MAP: Record<string, ProductPosterMeta[]> = {
       index: 1,
       tag: 'BENEFITS',
       title: 'THE BENEFITS OF CREATINE',
-      subtitle: 'Swiss Engineered Micronized Creatine Monohydrate for Peak Power',
+      subtitle: 'Micronized Creatine Monohydrate — Made in Another Galaxy for Peak Power',
       localPath: '/images/products/posters/astro-creatine/1.png',
     },
     {
@@ -68,7 +68,7 @@ export const PRODUCT_POSTERS_MAP: Record<string, ProductPosterMeta[]> = {
       index: 2,
       tag: 'SUPPLEMENT FACTS',
       title: 'SUPPLEMENT FACTS & RATIOS',
-      subtitle: 'Clinical EAA Formulation, Natural Mango Flavoring, Zero Added Sugars',
+      subtitle: 'Precision EAA Formulation, Natural Mango Flavoring, Zero Added Sugars',
       localPath: '/images/products/posters/amino-fuel-mango/2.png',
     },
     {
@@ -113,7 +113,7 @@ export const PRODUCT_POSTERS_MAP: Record<string, ProductPosterMeta[]> = {
       index: 2,
       tag: 'SUPPLEMENT FACTS',
       title: 'SUPPLEMENT FACTS & RATIOS',
-      subtitle: 'Clinical EAA Formulation, Blue Raspberry Profile, Zero Added Sugars',
+      subtitle: 'Precision EAA Formulation, Blue Raspberry Profile, Zero Added Sugars',
       localPath: '/images/products/posters/amino-fuel-mango/2.png',
     },
     {
