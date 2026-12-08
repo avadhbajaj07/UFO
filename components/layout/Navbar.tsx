@@ -50,8 +50,12 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
               <img
-                src="/images/ufo-logo-new.png"
+                src="/images/ufo-logo-new.webp"
                 alt="UFO LABZ"
+                width={140}
+                height={52}
+                fetchPriority="high"
+                decoding="async"
                 className="h-7 sm:h-8 md:h-9 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_12px_rgba(31,255,107,0.25)]"
               />
             </Link>

@@ -882,7 +882,7 @@ export default function CheckoutPage() {
                         className="w-4 h-4 rounded accent-alien-green mt-0.5 cursor-pointer"
                       />
                       <label htmlFor="preorderTerms" className="text-xs text-gray-300 leading-relaxed cursor-pointer">
-                        I understand this is a <strong>Pre-Order reservation (Batch 01)</strong>. My card or TWINT is charged at checkout to reserve laboratory formulation. I can cancel for a <strong>100% full refund at any time</strong> before batch dispatch by contacting support@ufolabz.com.
+                        I understand this is a <strong>Pre-Order reservation (Batch 01)</strong>. My card or TWINT is charged at checkout to reserve my Batch 01 allocation. I can cancel for a <strong>100% full refund at any time</strong> before batch dispatch by contacting support@ufolabz.com.
                       </label>
                     </div>
                   </div>

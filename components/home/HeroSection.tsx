@@ -13,6 +13,7 @@ export default function HeroSection() {
         loop
         muted
         playsInline
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80"
       >
         <source
@@ -35,8 +36,12 @@ export default function HeroSection() {
         {/* Animated Saucer Logo */}
         <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '0s' }}>
           <img
-            src="/images/ufolabz-logo.png"
+            src="/images/ufolabz-logo.webp"
             alt="UFO LABZ"
+            width={160}
+            height={160}
+            fetchPriority="high"
+            decoding="async"
             className="h-32 w-32 sm:h-36 sm:w-36 md:h-40 md:w-40 object-contain rounded-full border border-alien-green/20 shadow-[0_0_50px_rgba(31,255,107,0.25)] hover:scale-105 transition-transform duration-300"
           />
         </div>
@@ -50,8 +55,7 @@ export default function HeroSection() {
 
         {/* Headline */}
         <h1
-          className="animate-fade-in-up font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider text-white leading-none uppercase mb-6"
-          style={{ animationDelay: '0.3s' }}
+          className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider text-white leading-none uppercase mb-6"
         >
           {t('hero.title_part1')}
           <br />

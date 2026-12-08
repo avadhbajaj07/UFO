@@ -95,7 +95,7 @@ export default function ContactPageClient() {
               {t('contact_page.address_title')}
             </h3>
             <p className="text-sm text-gray-300">
-              Zurich & Geneva, Switzerland
+              UFOLABZ Sàrl · Rue des Pâquis 34, 1201 Genève, Switzerland
             </p>
             <p className="text-xs text-muted/70 mt-1">
               {t('contact_page.support_hours')}

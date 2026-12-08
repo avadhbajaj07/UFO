@@ -22,7 +22,7 @@
     "total": "Total",
     "shipping": "Livraison",
     "free_shipping": "Livraison offerte",
-    "vat_included": "TVA suisse incluse",
+    "vat_included": "Taxes applicables incluses",
     "launch_discount": "Offre de lancement -25%",
     "stack_discount": "Remise volume Stack",
     "view_product": "Voir le produit",
@@ -247,7 +247,7 @@
     "message_label": "Message",
     "send_btn": "Envoyer le message",
     "success_message": "Merci ! Votre message a été envoyé avec succès. Nous vous répondrons sous 24h.",
-    "address_title": "Centres de distribution & Siège",
+    "address_title": "Siège social",
     "support_hours": "Lun - Ven : 08:30 - 18:00 (CET)",
     "general_inquiry": "Renseignement général",
     "order_support": "Suivi de précommande",
@@ -304,22 +304,22 @@
     "sec1_title": "1. DONNÉES PERSONNELLES COLLECTÉES",
     "sec1_desc": "Nous collectons uniquement les informations indispensables au traitement de vos commandes : identité (nom, email), coordonnées de livraison, données techniques de navigation et cookies essentiels.",
     "sec2_title": "2. FONDEMENT JURIDIQUE & FINALITÉS",
-    "sec2_desc": "Vos données sont traitées dans le strict respect de la Loi fédérale sur la protection des données (nLPD) et du RGPD européen afin d'exécuter le contrat de vente et assurer le support client.",
+    "sec2_desc": "Responsable du traitement : UFOLABZ Sàrl, Rue des Pâquis 34, 1201 Genève, Suisse (IDE/UID : CHE-440.450.127). Nous traitons vos données conformément à la LPD/nLPD suisse et au RGPD pour exécuter les commandes et assurer le support client.",
     "sec3_title": "3. PARTAGE AVEC DES TIERS",
     "sec3_desc": "Nous ne vendons aucune donnée. Vos coordonnées sont exclusivement transmises à nos partenaires de confiance : La Poste Suisse / DHL pour la livraison, et Stripe pour le paiement sécurisé.",
     "sec4_title": "4. VOS DROITS D'ACCÈS & SUPPRESSION",
-    "sec4_desc": "Vous pouvez exercer à tout moment votre droit d'accès, de rectification ou d'effacement complet de vos données en contactant privacy@ufolabz.com."
+    "sec4_desc": "Vous disposez d’un droit d’accès, de rectification et de suppression de vos données à tout moment en contactant support@ufolabz.com."
   },
   "terms_page": {
     "badge": "LÉGAL",
     "title": "CONDITIONS GÉNÉRALES DE VENTE",
     "subtitle": "Veuillez lire attentivement nos conditions générales avant toute commande sur notre plateforme.",
     "sec1_title": "1. IDENTIFICATION & DROIT APPLICABLE",
-    "sec1_desc": "Le présent site est exploité par UFO LABZ, Suisse. L'ensemble des relations commerciales est régi exclusivement par le droit suisse. Le for juridique est à Zurich, Suisse.",
+    "sec1_desc": "Ce site est exploité par UFOLABZ Sàrl, Rue des Pâquis 34, 1201 Genève, Suisse (IDE/UID : CHE-440.450.127 · Registre du commerce : CH-660.3.300.026-8, Canton de Genève). Tout litige relève exclusivement du droit suisse. Le for juridique est Genève, Suisse.",
     "sec2_title": "2. COMMANDE & CONCLUSION DU CONTRAT",
     "sec2_desc": "La passation d'une commande constitue une offre ferme d'achat. Le contrat de vente n'est conclu qu'à confirmation de la commande ou lors de l'expédition des produits.",
     "sec3_title": "3. PRIX & MODALITÉS DE PAIEMENT",
-    "sec3_desc": "Les prix sont indiqués en Francs Suisses (CHF) avec TVA suisse de 8.1% incluse, ou en Euros (EUR). Les paiements sont sécurisés par Stripe. Le montant des précommandes est débité à la réservation pour garantir l'allocation.",
+    "sec3_desc": "Les prix sont affichés en CHF ou en EUR. Les paiements sont sécurisés via Stripe (cartes bancaires, Apple Pay, TWINT, SEPA). Les précommandes sont débitées à la validation afin de garantir l’allocation du lot.",
     "sec4_title": "4. LIVRAISON & TRANSFERT DES RISQUES",
     "sec4_desc": "Les produits sont expédiés depuis notre laboratoire en Suisse. Les risques sont transférés au client dès la remise du colis au transporteur postal."
   },
@@ -425,6 +425,27 @@
     "privacy_policy": "Politique de Confidentialité",
     "terms_policy": "Conditions Générales",
     "refund_policy": "Politique de Remboursement",
-    "copyright": "© {year} UFO LABZ · Tous droits réservés."
+    "copyright": "© {year} UFOLABZ Sàrl · Rue des Pâquis 34, 1201 Genève, Suisse · Tous droits réservés.",
+    "legal_notice": "Mentions légales"
+  },
+  "legal_notice_page": {
+    "badge": "MENTIONS LÉGALES",
+    "title": "MENTIONS LÉGALES",
+    "subtitle": "Informations légales officielles de la société UFOLABZ Sàrl conformément au droit suisse et aux exigences TWINT.",
+    "sec1_title": "1. IDENTIFICATION DE L’ENTREPRISE",
+    "company_label": "Raison sociale",
+    "legal_form_label": "Forme juridique",
+    "legal_form_value": "Société à responsabilité limitée (Sàrl)",
+    "address_label": "Adresse du siège",
+    "uid_label": "Numéro d’identification des entreprises (IDE / UID)",
+    "cr_number_label": "Numéro du registre du commerce",
+    "registry_label": "Registre du commerce",
+    "registry_value": "Canton de Genève, Suisse",
+    "email_label": "E-mail professionnel",
+    "website_label": "Site officiel",
+    "sec2_title": "2. ENTITÉ JURIDIQUE INDÉPENDANTE & CONTACT",
+    "sec2_desc": "UFOLABZ Sàrl est une entité juridique distincte et indépendante de Nutrifitness, bien que les deux sociétés partagent la même adresse postale à la Rue des Pâquis 34, 1201 Genève, Suisse. Pour toute demande concernant ufolabz.com, veuillez écrire à support@ufolabz.com.",
+    "sec3_title": "3. TVA & PROPRIÉTÉ INTELLECTUELLE",
+    "sec3_desc": "Le numéro de TVA sera affiché dès confirmation officielle de l’assujettissement. L’ensemble des marques, visuels, designs et contenus de ufolabz.com sont la propriété exclusive d’UFOLABZ Sàrl."
   }
 }

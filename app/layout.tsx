@@ -1,10 +1,33 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Script from 'next/script'
+import { Inter, Bebas_Neue, Orbitron } from 'next/font/google'
 import { Providers } from '@/components/providers'
 import { DEFAULT_LOCALE, isValidLocale, LOCALE_METAS, Locale } from '@/lib/i18n/config'
 import type { SupportedCurrency } from '@/lib/config/pricing'
 import './globals.css'
 import '@/components/alien-fx/alien-fx.css'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const bebas = Bebas_Neue({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-bebas',
+  display: 'swap',
+})
+
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  variable: '--font-orbitron',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: {
@@ -70,10 +93,20 @@ export default function RootLayout({
   const htmlLang = LOCALE_METAS[initialLocale]?.htmlLang || 'fr-CH'
 
   return (
-    <html lang={htmlLang} className="dark">
+    <html lang={htmlLang} className={`dark ${inter.variable} ${bebas.variable} ${orbitron.variable}`}>
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6QTB4VF" />
-        <script
+        <link rel="preconnect" href="https://qhwbmniqplygipszkhcb.supabase.co" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K6QTB4VF"
+        />
+        <Script
+          id="gtm-init"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -82,8 +115,6 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body>
         <Providers initialLocale={initialLocale} initialCurrency={initialCurrency}>
           <noscript>
             <iframe

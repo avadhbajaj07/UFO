@@ -45,9 +45,9 @@ const config: Config = {
         muted: '#8888BB',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Bebas Neue', 'cursive'],
-        mono: ['Orbitron', 'monospace'],
+        sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['var(--font-bebas)', 'Bebas Neue', 'cursive'],
+        mono: ['var(--font-orbitron)', 'Orbitron', 'monospace'],
       },
       animation: {
         'spin-slow': 'spin 18s linear infinite',

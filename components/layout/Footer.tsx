@@ -59,6 +59,7 @@ export default function Footer() {
   ]
 
   const legalLinks = [
+    { href: '/pages/legal-notice', label: t('footer.legal_notice') },
     { href: '/pages/pre-order', label: t('footer.preorder_policy') },
     { href: '/pages/privacy', label: t('footer.privacy_policy') },
     { href: '/pages/terms', label: t('footer.terms_policy') },
@@ -85,8 +86,12 @@ export default function Footer() {
           <div className="sm:col-span-2 md:col-span-1 lg:col-span-1">
             <Link href="/" className="inline-flex items-center mb-5 group">
               <img
-                src="/images/ufo-logo-new.png"
+                src="/images/ufo-logo-new.webp"
                 alt="UFO LABZ"
+                width={160}
+                height={59}
+                loading="lazy"
+                decoding="async"
                 className="h-8 sm:h-9 md:h-10 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_15px_rgba(31,255,107,0.2)]"
               />
             </Link>
