@@ -36,7 +36,7 @@ async function sendTemplateEmail(
   to: string,
   templateKey: EmailTemplateKey,
   variables: Record<string, any> = {},
-  replyTo: string = 'hello@ufolabz.com',
+  replyTo: string = 'team.ufolabz@outlook.com',
   locale: any = 'fr',
   currency: any = 'CHF'
 ): Promise<EmailSendResult> {
@@ -99,7 +99,7 @@ export const emailService = {
       order_url: `${APP_URL}/account`,
     }
 
-    return sendTemplateEmail(to, 'order_confirmation', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(to, 'order_confirmation', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   /**
@@ -127,7 +127,7 @@ export const emailService = {
       total: `${currency} ${(subtotal * 0.75).toFixed(2)}`,
     }
 
-    return sendTemplateEmail(email, 'abandoned_cart', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(email, 'abandoned_cart', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   /**
@@ -175,7 +175,7 @@ export const emailService = {
       estimated_delivery: 'Next working day (Swiss Post Priority)',
     }
 
-    return sendTemplateEmail(to, 'order_shipped', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(to, 'order_shipped', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   /**
@@ -201,7 +201,7 @@ export const emailService = {
       order_url: `${APP_URL}/account`,
     }
 
-    return sendTemplateEmail(to, 'order_delayed', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(to, 'order_delayed', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   /**
@@ -228,7 +228,7 @@ export const emailService = {
       refund_days: '2-4 business days',
     }
 
-    return sendTemplateEmail(to, 'order_cancelled', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(to, 'order_cancelled', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   /**
@@ -248,7 +248,7 @@ export const emailService = {
       review_url: `${APP_URL}/account`,
     }
 
-    return sendTemplateEmail(to, 'order_delivered', vars, 'hello@ufolabz.com', locale, currency)
+    return sendTemplateEmail(to, 'order_delivered', vars, 'team.ufolabz@outlook.com', locale, currency)
   },
 
   // ── 2. Athlete & Affiliate Emails ───────────────────────────────────

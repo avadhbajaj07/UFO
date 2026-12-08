@@ -49,7 +49,7 @@ export default function Footer() {
   ]
 
   const contactInfo = [
-    { label: 'support@ufolabz.com', href: 'mailto:support@ufolabz.com' },
+    { label: 'team.ufolabz@outlook.com', href: 'mailto:team.ufolabz@outlook.com' },
   ]
 
   const socials = [

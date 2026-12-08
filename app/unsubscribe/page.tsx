@@ -20,7 +20,7 @@ export default function GeneralUnsubscribePage() {
             Gestion de vos Abonnements
           </h1>
           <p className="text-xs text-gray-400 leading-relaxed">
-            Pour vous désinscrire d’une liste, veuillez cliquer directement sur le lien de désinscription figurant au bas de l’un de nos e-mails reçus, ou contactez notre support à support@ufolabz.com.
+            Pour vous désinscrire d’une liste, veuillez cliquer directement sur le lien de désinscription figurant au bas de l’un de nos e-mails reçus, ou contactez notre support à team.ufolabz@outlook.com.
           </p>
         </div>
 

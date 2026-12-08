@@ -12,7 +12,7 @@ export default function LegalNoticeClient() {
     { label: t('legal_notice_page.uid_label'), value: 'CHE-440.450.127' },
     { label: t('legal_notice_page.cr_number_label'), value: 'CH-660.3.300.026-8' },
     { label: t('legal_notice_page.registry_label'), value: t('legal_notice_page.registry_value') },
-    { label: t('legal_notice_page.email_label'), value: 'support@ufolabz.com', href: 'mailto:support@ufolabz.com' },
+    { label: t('legal_notice_page.email_label'), value: 'team.ufolabz@outlook.com', href: 'mailto:team.ufolabz@outlook.com' },
     { label: t('legal_notice_page.website_label'), value: 'https://ufolabz.com', href: 'https://ufolabz.com' },
   ]
 

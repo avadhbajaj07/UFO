@@ -129,8 +129,8 @@ export default function BaseLayout({
             </Text>
             <Text style={{ margin: '0 0 16px 0' }}>
               Have questions? Reply directly to this email or contact us at{' '}
-              <Link href="mailto:hello@ufolabz.com" className="footer-link">
-                hello@ufolabz.com
+              <Link href="mailto:team.ufolabz@outlook.com" className="footer-link">
+                team.ufolabz@outlook.com
               </Link>
             </Text>
             <Text style={{ margin: '0', fontSize: '10px' }}>

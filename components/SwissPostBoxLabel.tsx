@@ -66,7 +66,7 @@ export const SAMPLE_REAL_BOX_LABEL: BoxLabelData = {
     country: 'CH',
     domicilePostOffice: '1207 Genève',
     frankingLicense: '60178154',
-    contactEmail: 'support@ufolabz.com',
+    contactEmail: 'team.ufolabz@outlook.com',
     contactPhone: '+41 22 518 80 40',
   },
   recipient: {

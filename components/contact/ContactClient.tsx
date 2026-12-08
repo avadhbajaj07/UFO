@@ -76,10 +76,10 @@ export default function ContactPageClient() {
               {t('contact_page.card_email_title')}
             </h3>
             <a
-              href="mailto:support@ufolabz.com"
+              href="mailto:team.ufolabz@outlook.com"
               className="text-sm text-muted group-hover:text-alien-green transition-colors"
             >
-              support@ufolabz.com
+              team.ufolabz@outlook.com
             </a>
             <p className="text-xs text-muted/70 mt-1">
               {t('contact_page.card_email_desc')}

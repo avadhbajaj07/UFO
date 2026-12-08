@@ -106,7 +106,7 @@ export const SAMPLE_REAL_ORDER_SLIP: OrderSlipData = {
     city: 'Genève',
     country: 'Suisse',
     vatNumber: 'CHE-412.890.123 MWST / TVA',
-    email: 'support@ufolabz.com',
+    email: 'team.ufolabz@outlook.com',
     phone: '+41 22 518 80 40',
     website: 'https://ufolabz.com',
   },
@@ -924,7 +924,7 @@ QC: ${orderData.qcChecklist.qcInspector}
             </div>
 
             <div className="text-[7px] text-center text-slate-500 mt-2 border-t border-slate-200 pt-1">
-              support@ufolabz.com · Route de Chêne 14, 1207 Genève · Swiss Quality
+              team.ufolabz@outlook.com · Route de Chêne 14, 1207 Genève · Swiss Quality
             </div>
           </div>
         )}

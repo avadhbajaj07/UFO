@@ -1076,7 +1076,7 @@ export function buildLocalizedEmailHtml({
   const shopUrl = `${appUrl}${getLocalePath('/products', safeLocale)}`
   const accountUrl = `${appUrl}${getLocalePath('/account', safeLocale)}`
   const unsubscribeUrl = `${appUrl}${getLocalePath('/account', safeLocale)}`
-  const supportEmail = 'hello@ufolabz.com'
+  const supportEmail = 'team.ufolabz@outlook.com'
 
   // Items table HTML (for orders, cart, etc.)
   let itemsHtml = ''

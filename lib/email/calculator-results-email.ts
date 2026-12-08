@@ -479,7 +479,7 @@ export function renderCalculatorResultsEmail(payload: CalculatorEmailPayload): {
               <!-- Company info & unsubscribe -->
               <p style="color: #475569; font-size: 11px; line-height: 16px; margin: 0 0 8px;">
                 UFO LABZ GmbH · Rue de Genève, 1200 Genève, Switzerland<br />
-                <a href="mailto:support@ufolabz.com" style="color: #94A3B8; text-decoration: underline;">support@ufolabz.com</a>
+                <a href="mailto:team.ufolabz@outlook.com" style="color: #94A3B8; text-decoration: underline;">team.ufolabz@outlook.com</a>
               </p>
               <p style="color: #475569; font-size: 10px; margin: 0 0 12px;">
                 <a href="${appUrl}/unsubscribe" style="color: #64748B; text-decoration: underline;">${

@@ -46,7 +46,7 @@ export default async function HomePage() {
       '@type': 'ContactPoint',
       telephone: '+41 79 250 35 64',
       contactType: 'customer service',
-      email: 'support@ufolabz.com',
+      email: 'team.ufolabz@outlook.com',
       availableLanguage: ['English', 'German'],
     },
     sameAs: [

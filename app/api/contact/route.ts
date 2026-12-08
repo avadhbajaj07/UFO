@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
 
     const { name, email, subject, message } = parsed.data
     const resendKey = process.env.RESEND_API_KEY
-    const toEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'support@ufolabz.com'
+    const toEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'team.ufolabz@outlook.com'
     const fromEmail = process.env.RESEND_FROM_EMAIL || 'UFO LABZ <support@ufolabz.com>'
 
     if (resendKey) {

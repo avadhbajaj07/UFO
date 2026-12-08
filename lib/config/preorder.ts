@@ -42,7 +42,7 @@ export const PREORDER_CONFIG = {
       {
         heading: '100% Full Refund Anytime Before Dispatch',
         description:
-          'You may modify or cancel your pre-order at any time prior to shipping for an instant 100% full refund with zero cancellation fees. Simply contact support@ufolabz.com.',
+          'You may modify or cancel your pre-order at any time prior to shipping for an instant 100% full refund with zero cancellation fees. Simply contact team.ufolabz@outlook.com.',
       },
       {
         heading: 'Switzerland & European Union Direct Dispatch',

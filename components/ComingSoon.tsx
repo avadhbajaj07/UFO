@@ -249,11 +249,11 @@ export default function ComingSoon() {
             UFO Mail
           </a>
           <a
-            href="mailto:support@ufolabz.com"
+            href="mailto:team.ufolabz@outlook.com"
             className="hover:text-white transition-colors flex items-center gap-1.5 text-muted"
           >
             <Mail className="w-3.5 h-3.5 text-alien-green" />
-            support@ufolabz.com
+            team.ufolabz@outlook.com
           </a>
           <a
             href="https://www.instagram.com/ufolabz_official?igsi=NGR1YWNzcDBhdGx3"

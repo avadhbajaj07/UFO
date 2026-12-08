@@ -190,7 +190,7 @@ export default function OrderConfirmation({
           🛡️ 100% Pre-Order Refund Guarantee
         </Text>
         <Text style={{ margin: '0', fontSize: '11px', color: '#8899a6', lineHeight: '1.5' }}>
-          You may modify or cancel your pre-order at any time prior to shipping for an immediate 100% full refund with zero fees. Simply reply to this email or write to support@ufolabz.com.
+          You may modify or cancel your pre-order at any time prior to shipping for an immediate 100% full refund with zero fees. Simply reply to this email or write to team.ufolabz@outlook.com.
         </Text>
       </Section>
 
