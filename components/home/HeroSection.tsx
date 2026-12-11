@@ -17,7 +17,7 @@ export default function HeroSection() {
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80"
       >
         <source
-          src="https://res.cloudinary.com/dm4jfxbcs/video/upload/v1782755301/hero-spaceship_brchkj.mp4"
+          src="https://res.cloudinary.com/dm4jfxbcs/video/upload/f_auto,q_auto:eco,w_1280/v1782755301/hero-spaceship_brchkj.mp4"
           type="video/mp4"
         />
       </video>
